@@ -1,129 +1,99 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import { Badge } from "@/components/ui/badge";
-import Counter from "../components/Counter";
-import Reveal from "../components/Reveal";
-import { PageHeader, SectionHeading } from "../components/ui";
+import { Arrow, Eyebrow, PageHeader, Rule, SectionHead } from "../components/ui";
 import { gbbAwards, honours, press } from "../lib/data";
 
 export const metadata: Metadata = {
-  title: "Recognition — Prof. Ibrahim Adepoju Adeyanju",
+  title: "Recognition",
   description:
-    "Honours, awards and press coverage for Prof. Ibrahim Adeyanju and Galaxy Backbone.",
+    "Scholarships, fellowships, national honours and press coverage for Prof. Ibrahim Adeyanju and Galaxy Backbone Limited.",
 };
 
 export default function RecognitionPage() {
   return (
     <>
       <PageHeader
-        kicker="Recognition"
+        eyebrow="Recognition"
         title={
           <>
-            Honours & <span className="text-primary">awards</span>
+            For the man, and for the <em>institution</em>
           </>
         }
-        intro="Scholarships, fellowships and national recognition — for the man, and for the institution he leads."
+        intro="Scholarships and fellowships earned over two decades, and the awards Galaxy Backbone has collected since 2024."
       />
 
-      <section className="relative py-20">
-        <div className="mx-auto max-w-6xl px-6 grid lg:grid-cols-2 gap-x-16 gap-y-14 items-start">
-          <Reveal>
-            <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
-              Personal honours
-            </h2>
-            <ul className="border-t">
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid gap-14 md:grid-cols-2 md:gap-16">
+          <div className="rise">
+            <Eyebrow>Personal honours</Eyebrow>
+            <Rule className="mt-3" />
+            <ul>
               {honours.map((h) => (
                 <li
                   key={h}
-                  className="flex items-baseline gap-4 border-b py-4 text-sm md:text-base font-semibold"
+                  className="border-b border-[var(--rule)] py-4 text-sm leading-relaxed sm:text-base"
                 >
-                  <span
-                    className="size-1.5 shrink-0 rounded-full bg-primary translate-y-[-2px]"
-                    aria-hidden="true"
-                  />
                   {h}
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal delay={120}>
-            <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">
-              Galaxy Backbone under his leadership
-            </h2>
-            <ul className="border-t">
+          <div className="rise">
+            <Eyebrow>Galaxy Backbone, under his leadership</Eyebrow>
+            <Rule className="mt-3" />
+            <ul>
               {gbbAwards.map((a) => (
                 <li
                   key={a.award}
-                  className="flex items-center justify-between gap-4 border-b py-4 text-sm md:text-base font-semibold"
+                  className="flex items-baseline justify-between gap-6 border-b border-[var(--rule)] py-4"
                 >
-                  <span>{a.award}</span>
-                  <Badge variant="secondary" className="shrink-0 font-bold">
-                    {a.year}
-                  </Badge>
+                  <span className="text-sm leading-relaxed sm:text-base">
+                    {a.award}
+                  </span>
+                  <span className="label shrink-0 tabular-nums">{a.year}</span>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8 rounded-3xl bg-[#0b1220] text-white p-8 relative overflow-hidden">
-              <div
-                className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(29,78,216,0.35),transparent_60%)]"
-                aria-hidden="true"
-              />
-              <div className="relative">
-                <p className="text-5xl font-bold tracking-tight">
-                  <Counter to={20} suffix="+" />
-                </p>
-                <p className="mt-2 text-sm font-medium text-white/80 leading-relaxed">
-                  awards won by Galaxy Backbone in the first two years of his
-                  tenure — including ranking 1st overall in the 2025 Federal
-                  Government Website Performance Scorecard.
-                </p>
-              </div>
-            </div>
-          </Reveal>
+            <p className="mt-6 text-sm leading-relaxed text-[var(--muted-foreground)]">
+              The company placed first overall in the 2025 Federal Government
+              Website Performance Scorecard.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="relative py-20 bg-card border-t">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <SectionHeading
-              kicker="In the Press"
-              title={
-                <>
-                  Selected <span className="text-primary">coverage</span>
-                </>
-              }
-            />
-          </Reveal>
+      <section className="border-y border-[var(--rule)] bg-[var(--card)]">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <SectionHead
+            index="01"
+            eyebrow="Selected coverage"
+            title={
+              <>
+                Reported in the <em>national</em> press
+              </>
+            }
+          />
 
-          <div className="mt-12 border-t">
-            {press.map((p, i) => (
-              <Reveal key={p.href} delay={i * 60}>
+          <ul className="mt-12">
+            {press.map((p) => (
+              <li key={p.href} className="rise">
                 <a
                   href={p.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-6 border-b py-6 px-2 cursor-pointer transition-colors duration-200 hover:bg-accent/60"
+                  className="group flex flex-col gap-2 border-b border-[var(--rule)] py-6 transition-colors duration-200 hover:bg-[var(--accent)]/60 sm:flex-row sm:items-baseline sm:gap-8"
                 >
-                  <Badge
-                    variant="secondary"
-                    className="shrink-0 font-bold uppercase tracking-wide"
-                  >
-                    {p.outlet}
-                  </Badge>
-                  <p className="grow text-base md:text-lg font-semibold leading-snug group-hover:text-primary transition-colors duration-200">
+                  <span className="label shrink-0 sm:w-40">{p.outlet}</span>
+                  <span className="display grow text-[length:var(--step-h3)] leading-[1.25]">
                     {p.title}
-                  </p>
-                  <ArrowUpRight
-                    className="size-5 shrink-0 text-muted-foreground transition-all duration-200 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1"
-                    aria-hidden="true"
-                  />
+                  </span>
+                  <span className="hidden shrink-0 self-center sm:block">
+                    <Arrow external />
+                  </span>
                 </a>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>

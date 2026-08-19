@@ -1,65 +1,74 @@
-import { Globe, GraduationCap } from "lucide-react";
-import Reveal from "./Reveal";
+import { Arrow } from "./ui";
 
-const pill =
-  "cursor-pointer rounded-full px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2 transition-colors duration-200";
+const elsewhere = [
+  {
+    label: "LinkedIn",
+    detail: "Professional profile",
+    href: "https://www.linkedin.com/in/ibrahim-adeyanju-phd-6a5b7816/",
+  },
+  {
+    label: "Google Scholar",
+    detail: "Publications and citations",
+    href: "https://scholar.google.com/citations?user=Z97RmFAAAAAJ",
+  },
+  {
+    label: "Galaxy Backbone",
+    detail: "Office of the Managing Director",
+    href: "https://galaxybackbone.com.ng/management/professor-ibrahim-adepoju-adeyanju-managing-director-chief-executive-officer/",
+  },
+  {
+    label: "FUOYE",
+    detail: "Faculty page, Computer Engineering",
+    href: "https://fuoye.edu.ng/members/ibrahim-adeyanju/",
+  },
+];
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative bg-[#0b1220] text-white pt-24 pb-12 overflow-hidden">
-      <div
-        className="absolute inset-x-0 top-0 h-full bg-[radial-gradient(ellipse_at_bottom_left,rgba(29,78,216,0.25),transparent_60%)]"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-6xl px-6 text-center">
-        <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60 mb-5">
-            Connect
-          </p>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-            Prof. Ibrahim Adepoju <span className="text-[#8fb0ff]">Adeyanju</span>
-          </h2>
-          <p className="mt-5 text-white/70">
-            For speaking engagements, partnerships and media enquiries.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href="https://www.linkedin.com/in/ibrahim-adeyanju-phd-6a5b7816/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${pill} bg-white text-[#0b1220] hover:bg-[#dbe5ff]`}
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
-                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" />
-              </svg>
-              LinkedIn
-            </a>
-            <a
-              href="https://galaxybackbone.com.ng"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${pill} border border-white/25 text-white hover:border-white/60`}
-            >
-              <Globe className="size-4" aria-hidden="true" />
-              Galaxy Backbone
-            </a>
-            <a
-              href="https://scholar.google.com/citations?user=Z97RmFAAAAAJ"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${pill} border border-white/25 text-white hover:border-white/60`}
-            >
-              <GraduationCap className="size-4" aria-hidden="true" />
-              Google Scholar
-            </a>
-          </div>
-        </Reveal>
+    <footer
+      id="contact"
+      className="bg-[var(--ink)] text-[var(--primary-foreground)]"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 pt-20 pb-10 sm:px-8 sm:pt-28 sm:pb-12">
+        <p className="label label-invert">Get in touch</p>
 
-        <div className="mt-20 pt-8 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
-          <p>© {new Date().getFullYear()} Prof. Ibrahim Adepoju Adeyanju. All rights reserved.</p>
+        <h2 className="display mt-6 max-w-3xl text-[length:var(--step-h1)]">
+          Speaking, partnership and <em>media</em> enquiries
+        </h2>
+
+        <p className="mt-6 max-w-xl text-[var(--primary-foreground)]/70">
+          Correspondence reaches the Office of the Managing Director through
+          Galaxy Backbone Limited, Abuja.
+        </p>
+
+        <ul className="mt-14 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {elsewhere.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full items-start justify-between gap-4 bg-[var(--ink)] p-5 transition-colors duration-200 hover:bg-white/[0.06]"
+              >
+                <span>
+                  <span className="block text-[0.9375rem]">{l.label}</span>
+                  <span className="mt-1 block text-xs text-[var(--primary-foreground)]/55">
+                    {l.detail}
+                  </span>
+                </span>
+                <Arrow external />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/12 pt-8 text-xs text-[var(--primary-foreground)]/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            MD/CEO, Galaxy Backbone Limited · Federal Ministry of Communications,
-            Innovation & Digital Economy
+            © {new Date().getFullYear()} Ibrahim Adepoju Adeyanju
+          </p>
+          <p>
+            MD/CEO, Galaxy Backbone Limited · Federal Ministry of
+            Communications, Innovation &amp; Digital Economy
           </p>
         </div>
       </div>

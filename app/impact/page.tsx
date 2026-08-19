@@ -1,157 +1,112 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import Counter from "../components/Counter";
-import Reveal from "../components/Reveal";
-import { PageHeader, SectionHeading } from "../components/ui";
+import team from "@/public/images/team-gbb.jpeg";
+import { Action, PageHeader, SectionHead } from "../components/ui";
 import { initiatives } from "../lib/data";
 
 export const metadata: Metadata = {
-  title: "Impact — Prof. Ibrahim Adepoju Adeyanju",
+  title: "Impact",
   description:
-    "Initiatives delivered at Galaxy Backbone under Prof. Adeyanju: 1Government Cloud, GovMail, Project 774 and more.",
+    "1Government Cloud, GovMail, Project 774 and Fibre-to-Hostel — the programmes delivered at Galaxy Backbone under Prof. Ibrahim Adeyanju.",
 };
-
-const keyNumbers = [
-  { to: 100, suffix: "K+", label: "federal professionals on GovMail" },
-  { to: 30, suffix: "", label: "states reached by fibre infrastructure" },
-  { to: 9, suffix: "", label: "underserved LGAs connected so far" },
-  { to: 20, suffix: "+", label: "industry awards in two years" },
-];
 
 export default function ImpactPage() {
   return (
     <>
       <PageHeader
-        kicker="Impact at Galaxy Backbone"
+        eyebrow="At Galaxy Backbone"
         title={
           <>
-            Building the backbone of a{" "}
-            <span className="text-primary">digital nation</span>
+            Building the backbone of a <em>digital</em> federation
           </>
         }
-        intro="Under the Integrated Digital Transformation Strategy (2023–2028), his team has repositioned Galaxy Backbone as one of Nigeria's most strategic digital institutions — earning more than twenty industry awards in two years."
+        intro="The Integrated Digital Transformation Strategy, 2023 to 2028, treats federal digital infrastructure as a platform every ministry, department and agency can build on. These are its programmes."
+        meta={["Sovereign cloud", "National fibre", "Government services", "Cybersecurity"]}
       />
 
-      {/* Key numbers */}
-      <section className="relative py-16 border-b">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
-              {keyNumbers.map((s) => (
-                <div key={s.label} className="border-t-2 border-primary/20 pt-5">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-4xl md:text-5xl font-bold tracking-tight text-primary">
-                    <Counter to={s.to} suffix={s.suffix} />
-                  </dd>
-                  <p className="mt-2 text-sm font-semibold text-muted-foreground leading-snug">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <ol className="grid gap-px bg-[var(--rule)] sm:grid-cols-2">
+          {initiatives.map((item) => (
+            <li
+              key={item.title}
+              className="rise flex flex-col bg-[var(--paper)] p-6 sm:p-8"
+            >
+              <h2 className="display text-[length:var(--step-h3)] leading-tight">
+                {item.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                {item.detail}
+              </p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* Initiatives */}
-      <section className="relative py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <SectionHeading
-              kicker="Flagship initiatives"
-              title={
-                <>
-                  Six programmes,{" "}
-                  <span className="text-primary">one strategy</span>
-                </>
-              }
-            />
-          </Reveal>
+      <section className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
+        <figure className="rise">
+          <Image
+            src={team}
+            alt="Prof. Ibrahim Adeyanju with the executive management team of Galaxy Backbone, Abuja"
+            placeholder="blur"
+            quality={80}
+            sizes="(min-width: 1152px) 64rem, 100vw"
+            className="w-full object-cover"
+          />
+          <figcaption className="label mt-3">
+            The executive management team — Olusegun Olulade, Muhammed Sani
+            Ibrahim and Olumbe Akinkugbe
+          </figcaption>
+        </figure>
+      </section>
 
-          <div className="mt-12 grid sm:grid-cols-2 gap-x-14">
-            {initiatives.map((item, i) => (
-              <Reveal key={item.title} delay={(i % 2) * 100}>
-                <div className="border-t py-7">
-                  <p className="text-sm font-bold text-primary/50 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="mt-2 text-xl font-bold">{item.title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed font-medium">
-                    {item.detail}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+      <section className="border-y border-[var(--rule)] bg-[var(--card)]">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <SectionHead
+            index="01"
+            eyebrow="Government as a platform"
+            title={
+              <>
+                A sovereign digital <em>foundation</em>
+              </>
+            }
+          />
+
+          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+            <div className="rise prose-body max-w-prose text-[var(--muted-foreground)]">
+              <p>
+                Galaxy Backbone’s partnership with WIOCC deepens the
+                national fibre backbone; a 24/7 security operations centre,
+                ISO recertification and an Integrated Management System harden
+                what runs on top of it.
+              </p>
+              <p>
+                Underneath sits an argument about sovereignty: that a country
+                should host its own government data, on its own soil, on
+                infrastructure it controls. Data centres are planned across the
+                geopolitical zones, and connectivity now reaches from federal
+                secretariats and Nnamdi Azikiwe International Airport to
+                university hostels.
+              </p>
+            </div>
+
+            <div className="rise">
+              <p className="display text-[length:var(--step-h3)] leading-[1.3]">
+                Twenty years old in 2026, Galaxy Backbone spent most of them out
+                of sight. The strategy since 2024 has been to make the
+                infrastructure invisible and the <em>services</em> obvious.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Action href="/recognition">How it has been received</Action>
+                <Action
+                  href="https://galaxybackbone.com.ng/"
+                  variant="line"
+                  external
+                >
+                  Galaxy Backbone
+                </Action>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Team photo */}
-      <section className="relative pb-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal>
-            <div className="relative rounded-[2rem] overflow-hidden border shadow-[0_25px_60px_rgba(16,24,40,0.12)]">
-              <Image
-                src="/images/team-gbb.jpeg"
-                alt="Prof. Ibrahim Adeyanju with Galaxy Backbone's top management team"
-                width={1600}
-                height={900}
-                className="w-full object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0b1220]/80 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-              <p className="absolute bottom-5 left-6 right-6 text-sm font-semibold text-white">
-                Prof. Adeyanju with Galaxy Backbone&apos;s executive management team.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Strategy closer */}
-      <section className="relative py-20 bg-card border-t">
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-14 items-center">
-          <Reveal>
-            <SectionHeading
-              kicker="Government-as-a-Platform"
-              title={
-                <>
-                  A sovereign digital{" "}
-                  <span className="text-primary">foundation</span>
-                </>
-              }
-            />
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="flex flex-col gap-5 text-muted-foreground leading-relaxed font-medium">
-              <p>
-                From the WIOCC partnership deepening the national fibre
-                backbone, to 24/7 security operations, ISO recertification and
-                an Integrated Management System — the strategy treats
-                government digital infrastructure as a platform every ministry,
-                department and agency can build on.
-              </p>
-              <p>
-                The result: data sovereignty advanced, planned data centres
-                across Nigeria&apos;s geopolitical zones, and connectivity
-                reaching from federal secretariats to university hostels.
-              </p>
-              <Button
-                size="lg"
-                className="mt-2 self-start h-12 rounded-full px-7 text-sm font-bold"
-                nativeButton={false}
-                render={<Link href="/recognition" />}
-              >
-                See the recognition
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            </div>
-          </Reveal>
         </div>
       </section>
     </>

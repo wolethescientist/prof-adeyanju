@@ -1,106 +1,96 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import Counter from "../components/Counter";
-import Reveal from "../components/Reveal";
-import { PageHeader, SectionHeading } from "../components/ui";
+import phd from "@/public/images/portrait-2.jpg";
+import { Action, PageHeader, SectionHead } from "../components/ui";
 import { research } from "../lib/data";
 
 export const metadata: Metadata = {
-  title: "Research — Prof. Ibrahim Adepoju Adeyanju",
+  title: "Research",
   description:
-    "AI, machine learning, NLP and African language technology — the research of Prof. Ibrahim Adeyanju.",
+    "Artificial intelligence, machine learning, natural language processing and Yoruba language technology — the published research of Prof. Ibrahim Adeyanju.",
 };
 
 export default function ResearchPage() {
   return (
     <>
       <PageHeader
-        kicker="Research & Academia"
+        eyebrow="Research & academia"
         title={
           <>
-            Two decades of{" "}
-            <span className="text-primary">intelligent systems research</span>
+            Intelligent systems, and a language that <em>needed</em> them
           </>
         }
-        intro="With over 970 citations across peer-reviewed journals and conference papers, his research bridges artificial intelligence and African language technology — from Yoruba handwriting corpora to automated grading systems."
+        intro="Peer-reviewed journal articles and conference papers spanning pattern recognition, case-based reasoning, automated grading — and a handwriting corpus built so that Yoruba could be read by machine."
+        meta={["Robert Gordon University", "Federal University Oye-Ekiti", "Indexed on Google Scholar"]}
       />
 
-      {/* Research areas */}
-      <section className="relative py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="border-t">
-            {research.map((r, i) => (
-              <Reveal key={r.area} delay={i * 60}>
-                <div className="grid md:grid-cols-[4rem_1fr_1.2fr] gap-3 md:gap-10 items-baseline border-b py-8 px-2">
-                  <p className="text-sm font-bold text-primary/50 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="text-xl md:text-2xl font-bold tracking-tight">
-                    {r.area}
-                  </h2>
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-medium">
-                    {r.detail}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <dl>
+          {research.map((r, i) => (
+            <div
+              key={r.area}
+              className="rise grid gap-x-10 gap-y-3 border-b border-[var(--rule)] py-8 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.15fr)] md:items-baseline"
+            >
+              <dt className="label tabular-nums order-first" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </dt>
+              <dt className="display text-[length:var(--step-h3)] leading-tight">
+                {r.area}
+              </dt>
+              <dd className="max-w-prose text-sm leading-relaxed text-[var(--muted-foreground)] md:text-base">
+                {r.detail}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* PhD photo + scholar */}
-      <section className="relative py-20 bg-card border-t">
-        <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-14 items-center">
-          <Reveal>
-            <figure className="relative">
-              <div
-                className="absolute -inset-3 rounded-[2rem] bg-secondary rotate-1"
-                aria-hidden="true"
-              />
+      <section className="border-y border-[var(--rule)] bg-[var(--card)]">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <div className="grid gap-12 md:grid-cols-2 md:gap-16 md:items-center">
+            <figure className="rise">
               <Image
-                src="/images/portrait-2.jpg"
-                alt="Dr. Ibrahim Adeyanju at his PhD graduation, Robert Gordon University"
-                width={700}
-                height={400}
-                className="relative rounded-[1.6rem] w-full object-cover shadow-[0_25px_50px_rgba(16,24,40,0.14)]"
+                src={phd}
+                alt="Ibrahim Adeyanju at his doctoral graduation, Robert Gordon University, Aberdeen"
+                placeholder="blur"
+                quality={80}
+                sizes="(min-width: 768px) 32rem, 100vw"
+                className="w-full object-cover"
               />
-              <figcaption className="relative mt-4 text-center text-xs font-semibold text-muted-foreground">
-                PhD in Computing — Robert Gordon University, Aberdeen (2011)
+              <figcaption className="label mt-3">
+                Doctoral graduation — Robert Gordon University, Aberdeen, 2011
               </figcaption>
             </figure>
-          </Reveal>
 
-          <Reveal delay={120}>
-            <SectionHeading
-              kicker="Publications"
-              title={
-                <>
-                  <span className="text-primary">
-                    <Counter to={970} suffix="+" />
-                  </span>{" "}
-                  scholarly citations
-                </>
-              }
-              intro="Peer-reviewed journal articles and conference papers spanning pattern recognition, case-based reasoning, Yoruba character recognition and automated grading — indexed on Google Scholar."
-            />
-            <Button
-              size="lg"
-              className="mt-8 h-12 rounded-full px-7 text-sm font-bold"
-              nativeButton={false}
-              render={
-                <a
+            <div>
+              <SectionHead
+                index="01"
+                eyebrow="Publications"
+                title={
+                  <>
+                    Work that is still being <em>cited</em>
+                  </>
+                }
+              />
+              <p className="rise mt-8 max-w-prose leading-relaxed text-[var(--muted-foreground)]">
+                His doctoral and postdoctoral research at Robert Gordon
+                University concerned textual case-based reasoning and
+                information retrieval, sponsored by the EPSRC. The work he
+                carried back to Nigeria turned toward problems local systems had
+                largely ignored — among them Yoruba character recognition, a
+                handwriting corpus for the language, and automated grading for
+                large classes.
+              </p>
+              <div className="mt-9">
+                <Action
                   href="https://scholar.google.com/citations?user=Z97RmFAAAAAJ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              View publications on Google Scholar
-              <ArrowUpRight data-icon="inline-end" />
-            </Button>
-          </Reveal>
+                  external
+                >
+                  Full citation record on Google Scholar
+                </Action>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>

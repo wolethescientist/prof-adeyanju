@@ -1,82 +1,81 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import Reveal from "../components/Reveal";
-import { PageHeader } from "../components/ui";
+import { Action, Arrow, PageHeader } from "../components/ui";
 import { timeline } from "../lib/data";
 
 export const metadata: Metadata = {
-  title: "Journey — Prof. Ibrahim Adepoju Adeyanju",
+  title: "Journey",
   description:
-    "From a First Class at LAUTECH to MD/CEO of Galaxy Backbone — the career of Prof. Ibrahim Adeyanju.",
+    "From First Class Honours at LAUTECH to MD/CEO of Galaxy Backbone — six chapters in the career of Prof. Ibrahim Adeyanju.",
 };
 
 export default function JourneyPage() {
   return (
     <>
       <PageHeader
-        kicker="The Journey"
+        eyebrow="The journey"
         title={
           <>
-            From <span className="text-primary">Ogbomoso to Abuja</span>
+            Ogbomoso to <em>Abuja</em>, by way of Aberdeen
           </>
         }
-        intro="Six chapters: Ogbomoso, Aberdeen, Cambridge, Oye-Ekiti and Abuja."
+        intro="Six chapters, twenty-five years. Each entry links to the institution."
+        meta={["1999 — present", "Six posts", "Four institutions"]}
       />
 
-      <section className="relative py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <ol className="relative border-l-2 border-secondary ml-2 md:ml-4">
-            {timeline.map((t, i) => (
-              <li key={t.period} className="relative pl-10 md:pl-14 pb-14 last:pb-0">
-                <span
-                  className="absolute -left-[9px] top-1.5 size-4 rounded-full bg-primary border-4 border-background"
-                  aria-hidden="true"
-                />
-                <Reveal delay={i * 60}>
-                  <p className="text-sm font-bold uppercase tracking-[0.15em] text-primary">
-                    {t.period}
-                  </p>
-                  <h2 className="mt-3 text-2xl md:text-3xl font-bold tracking-tight leading-snug">
-                    {t.title}
-                  </h2>
-                  <p className="mt-2 text-base font-bold text-muted-foreground">
-                    {t.org}
-                  </p>
-                  <p className="mt-4 max-w-2xl text-muted-foreground leading-relaxed font-medium">
-                    {t.detail}
-                  </p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-
-          <Reveal delay={200}>
-            <div className="mt-20 rounded-3xl bg-[#0b1220] text-white p-10 md:p-14 relative overflow-hidden">
-              <div
-                className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(29,78,216,0.35),transparent_60%)]"
+      <section className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+        <ol>
+          {timeline.map((t, i) => (
+            <li
+              key={t.period}
+              className="rise grid gap-x-8 gap-y-3 border-t border-[var(--rule)] py-10 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:py-12"
+            >
+              {/* Chapter number, set as a serif figure rather than a dot on a line */}
+              <span
+                className="display text-[2.5rem] leading-none text-[var(--primary)]/25 tabular-nums"
                 aria-hidden="true"
-              />
-              <div className="relative">
-                <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/60">
-                  The story continues
-                </p>
-                <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight max-w-xl leading-snug">
-                  What has two years of this leadership delivered?
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+
+              <div>
+                <p className="label">{t.period}</p>
+                <h2 className="display mt-3 text-[length:var(--step-h2)] leading-[1.08]">
+                  {t.title}
                 </h2>
-                <Button
-                  size="lg"
-                  className="mt-8 h-12 rounded-full px-7 text-sm font-bold bg-white text-[#0b1220] hover:bg-white/90"
-                  nativeButton={false}
-                  render={<Link href="/impact" />}
+                <a
+                  href={t.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-4 inline-flex items-center gap-2 text-sm text-[var(--primary)]"
                 >
-                  Explore the impact
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
+                  <span className="ulink">{t.org}</span>
+                  <Arrow external />
+                </a>
+                <p className="mt-5 max-w-2xl leading-relaxed text-[var(--muted-foreground)]">
+                  {t.detail}
+                </p>
               </div>
-            </div>
-          </Reveal>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-t border-[var(--rule)] bg-[var(--ink)] text-[var(--primary-foreground)]">
+        <div className="mx-auto w-full max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+          <p className="label label-invert">
+            The story continues
+          </p>
+          <h2 className="display mt-6 max-w-2xl text-[length:var(--step-h1)]">
+            What has two years of this leadership <em>delivered</em>?
+          </h2>
+          <div className="mt-10">
+            <Action
+              href="/impact"
+              className="bg-[var(--primary-foreground)] text-[var(--ink)] hover:bg-white"
+            >
+              The record at Galaxy Backbone
+            </Action>
+          </div>
         </div>
       </section>
     </>
